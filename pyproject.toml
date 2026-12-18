@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hopper-gemm-tutorial"
+version = "0.1.0"
+description = "Hopper GPU GEMM tutorial using the CuTe DSL"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cuda-bindings==13.0.3",
+    "nvidia-cutlass-dsl==4.8.1",
+    "typing-extensions>=4.6",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.7", "pytest", "ruff"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["hopper_tutorial", "hopper_tutorial.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+hopper_tutorial = ["py.typed"]

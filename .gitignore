@@ -1,0 +1,11 @@
+/build/
+/*.egg-info/
+*.pyc
+reference/
+assets/
+*_cache
+lessons/
+__pycache__/
+lessons/
+reference/
+assets/
