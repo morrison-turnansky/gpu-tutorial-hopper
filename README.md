@@ -101,35 +101,6 @@ Relative throughput is cuBLAS latency divided by candidate latency.
 | 8192 × 8192 × 8192 | 1641.66 | **1564.74** | 104.92% | 1673.22 | 98.11% |
 | 128 × 1024 × 8192 | 16.32 | 36.22 | 45.05% | **16.83** | 96.96% |
 
-### Fastest configurations by lab
-
-All Lab 10 winners use `tma_store="overlap"`. A Lab 11 configuration
-with one K split runs a single GEMM without a separate reduction.
-
-| M × N × K | Lab | CTA tile | WGMMA width | A/B stages | Consumer warpgroups | `group_m` | Lab-specific setting |
-|---|---:|---|---:|---:|---:|---:|---|
-| 2048 × 2048 × 2048 | 10 | 128 × 128 × 64 | 128 | 5 | 2 | 8 | `resident_ctas=132` |
-| 2048 × 2048 × 2048 | 11 | 128 × 256 × 64 | 256 | 4 | 2 | 4 | `split_k=1` |
-| 4096 × 4096 × 4096 | 10 | 128 × 256 × 64 | 256 | 3 | 2 | 8 | `resident_ctas=132` |
-| 4096 × 4096 × 4096 | 11 | 128 × 256 × 64 | 256 | 4 | 2 | 8 | `split_k=1` |
-| 8192 × 8192 × 8192 | 10 | 128 × 256 × 64 | 256 | 3 | 2 | 8 | `resident_ctas=132` |
-| 8192 × 8192 × 8192 | 11 | 128 × 256 × 64 | 256 | 3 | 2 | 8 | `split_k=1` |
-| 128 × 1024 × 8192 | 10 | 64 × 128 × 128 | 128 | 3 | 1 | 8 | `resident_ctas=16` |
-| 128 × 1024 × 8192 | 11 | 64 × 128 × 128 | 128 | 3 | 1 | 8 | `split_k=8` |
-
-### Reference workload
-
-In an earlier 8192³ capture on a 60-SM H200 MIG slice, Lab 08's direct
-stores reached **95.9% of cuBLAS throughput** in Nsight Systems.
-
-| FP16 GEMM | Median kernel time (µs) | TFLOP/s |
-|---|---:|---:|
-| Fixed course kernel | 2,779.78 | 395.54 |
-| cuBLAS via `torch.mm` | 2,665.51 | 412.50 |
-
-To reproduce the comparison, use the profiling commands above with
-`hopper_tutorial/lesson_08_epilogue_tma/lesson_8.py --epilogue direct --trace`.
-
 ## Code layout
 
 Each lab keeps the implementation in `kernel_*.py` and the runner in
@@ -155,7 +126,7 @@ python -m mypy --follow-imports=silent hopper_tutorial tests
 
 ## References
 
-- Luong, The Cong. *learn-cutedsl*. [GitHub repository](https://github.com/luongthecong123/learn-cutedsl).
+- [learn-cutedsl by The Cong Luong](https://github.com/luongthecong123/learn-cutedsl)
 - [NVIDIA CuTe DSL Quick Start](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/quick_start.html) · [CuTe Layouts](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cute/01_layout.html) · [CuTe predication](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cute/0y_predication.html)
 - [NVIDIA Warp-Level MMA Programming Guide](https://docs.nvidia.com/cutlass/4.8.1/media/docs/pythonDSL/guides/mma/wmma_programming.html) · [Warpgroup MMA Programming Guide](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/guides/mma/wgmma_programming.html)
 - [NVIDIA CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/) · [Thread-block synchronization](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html#thread-block-synchronization-functions) · [Hopper Tuning Guide](https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html) · [PTX Instruction Set Architecture](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html)
